@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import AudioPlayer from "./audio-player";
+import AudioPlayer from "@/components/audio-player";
 import type { Track } from "@shared/schema";
 
 const suggestions = [
@@ -42,12 +42,12 @@ export default function MusicGenerator() {
   });
 
   // Poll track status
-  const { data: currentTrack } = useQuery({
+  const { data: currentTrack } = useQuery<Track>({
     queryKey: ["/api/track", currentTrackId],
     enabled: !!currentTrackId,
-    refetchInterval: (data) => {
+    refetchInterval: (query) => {
       // Stop polling if track is completed or failed
-      return data?.status === "pending" ? 2000 : false;
+      return query.state.data?.status === "pending" ? 2000 : false;
     },
   });
 
