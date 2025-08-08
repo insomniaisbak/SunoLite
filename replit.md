@@ -26,7 +26,12 @@ Preferred communication style: Simple, everyday language.
 - **Database**: PostgreSQL with Drizzle ORM for type-safe database operations
 - **Database Provider**: Neon Database (serverless PostgreSQL)
 - **Schema Management**: Drizzle Kit for migrations and schema management
-- **Temporary Storage**: In-memory storage implementation for development/testing
+- **Storage Implementation**: DatabaseStorage class using Drizzle ORM for all CRUD operations
+
+### Recent Changes (January 2025)
+- Migrated from in-memory storage (MemStorage) to persistent PostgreSQL database (DatabaseStorage)
+- All track data now persists across application restarts
+- Database tables created and synchronized using `npm run db:push`
 
 ## Database Schema
 - **Tracks Table**: Stores music generation requests with fields for ID, prompt, audio URL, duration, and status
