@@ -45,6 +45,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
   return httpServer;
 }
 
+// Enhanced prompt processing for better music generation
+function enhancePrompt(userPrompt: string): string {
+  // Add musical structure and quality hints for better results
+  const enhancements = [
+    "high quality audio",
+    "full arrangement",
+    "professional mix"
+  ];
+  
+  // Check if prompt already includes tempo/style hints
+  const hasStyle = /\b(fast|slow|upbeat|chill|ambient|energetic|calm)\b/i.test(userPrompt);
+  const hasTempo = /\b(\d+\s*bpm|allegro|andante|largo|presto)\b/i.test(userPrompt);
+  
+  let enhancedPrompt = userPrompt;
+  
+  // Add basic structure if missing
+  if (!hasStyle && !hasTempo) {
+    enhancedPrompt += ", medium tempo";
+  }
+  
+  // Add quality enhancement
+  return `${enhancedPrompt}, ${enhancements.join(", ")}`;
+}
+
 // Background music generation function
 async function generateMusicAsync(trackId: string, prompt: string) {
   try {
@@ -63,9 +87,16 @@ async function generateMusicAsync(trackId: string, prompt: string) {
       body: JSON.stringify({
         version: "671ac645ce5e552cc63a54a2bbff63fcf798043055d2dac5fc9e36a837eedcfb", // MusicGen model version
         input: {
-          prompt: prompt,
-          duration: 12,
-          model_version: "stereo-melody-large"
+          prompt: enhancePrompt(prompt),
+          duration: 30, // Increased duration for full songs
+          model_version: "melody", // Best quality model
+          temperature: 1.0, // Creative randomness
+          top_k: 250, // Token sampling diversity
+          top_p: 0, // Nucleus sampling disabled
+          classifier_free_guidance: 3, // Enhanced prompt adherence
+          continuation: false,
+          continuation_start: 0,
+          continuation_end: 0
         }
       })
     });
@@ -79,7 +110,7 @@ async function generateMusicAsync(trackId: string, prompt: string) {
     // Poll for completion
     let completed = false;
     let attempts = 0;
-    const maxAttempts = 60; // 5 minutes max wait
+    const maxAttempts = 120; // 10 minutes max wait for high-quality generation
 
     while (!completed && attempts < maxAttempts) {
       await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds

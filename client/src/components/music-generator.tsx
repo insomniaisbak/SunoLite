@@ -6,10 +6,14 @@ import AudioPlayer from "@/components/audio-player";
 import type { Track } from "@shared/schema";
 
 const suggestions = [
-  "sad cowboy guitar",
-  "upbeat electronic dance", 
-  "relaxing piano jazz",
-  "rock guitar with drums"
+  "energetic electronic dance with heavy bass and synthesizers",
+  "melancholic acoustic guitar with soft drums, indie folk style",
+  "smooth jazz piano with walking bass line and brushed drums",
+  "heavy metal guitar riffs with powerful drums and dark atmosphere",
+  "ambient chill-out music with atmospheric pads and gentle beats",
+  "funk groove with slap bass, electric guitar, and tight drums",
+  "classical piano composition in minor key, romantic style",
+  "reggae rhythm with clean guitar chords and upbeat drums"
 ];
 
 export default function MusicGenerator() {
@@ -21,14 +25,14 @@ export default function MusicGenerator() {
   // Generate music mutation
   const generateMutation = useMutation({
     mutationFn: async (prompt: string) => {
-      const response = await apiRequest("POST", "/api/generate-music", { prompt, duration: 12 });
+      const response = await apiRequest("POST", "/api/generate-music", { prompt, duration: 30 });
       return response.json();
     },
     onSuccess: (data) => {
       setCurrentTrackId(data.trackId);
       toast({
         title: "Generation Started",
-        description: "Your music is being created. This may take 10-30 seconds.",
+        description: "Your 30-second high-quality track is being created. This may take 30-60 seconds.",
       });
     },
     onError: (error) => {
@@ -85,7 +89,7 @@ export default function MusicGenerator() {
             <div className="relative">
               <input 
                 type="text" 
-                placeholder="Describe your music... e.g., 'upbeat jazz piano with saxophone'"
+                placeholder="Describe your music in detail... e.g., 'energetic electronic dance with heavy bass and synthesizers'"
                 className="w-full px-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none transition-all duration-200"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
@@ -108,10 +112,7 @@ export default function MusicGenerator() {
                   className="px-3 py-2 bg-gray-100 hover:bg-purple-100 text-gray-700 hover:text-purple-700 rounded-full text-sm transition-colors duration-200"
                   disabled={isGenerating}
                 >
-                  {suggestion === "sad cowboy guitar" && "🤠"} 
-                  {suggestion === "upbeat electronic dance" && "💃"}
-                  {suggestion === "relaxing piano jazz" && "🎹"}
-                  {suggestion === "rock guitar with drums" && "🎸"} {suggestion}
+{suggestion}
                 </button>
               ))}
             </div>
@@ -133,9 +134,12 @@ export default function MusicGenerator() {
                 <>✨ Make Music</>
               )}
             </button>
-            <p className="text-sm text-gray-500 mt-3">
-              💡 <strong>Pro tip:</strong> Be specific about genre, mood, and instruments for best results
-            </p>
+            <div className="text-sm text-gray-500 mt-3 space-y-1">
+              <p><strong>💡 Pro tips for best results:</strong></p>
+              <p>• Include genre, instruments, and mood (e.g., "upbeat funk with slap bass")</p>
+              <p>• Mention tempo or energy level (fast, slow, energetic, calm)</p>
+              <p>• Each generation creates a unique 30-second track</p>
+            </div>
           </div>
         </div>
       </div>
