@@ -32,6 +32,15 @@ Preferred communication style: Simple, everyday language.
 - Migrated from in-memory storage (MemStorage) to persistent PostgreSQL database (DatabaseStorage)
 - All track data now persists across application restarts
 - Database tables created and synchronized using `npm run db:push`
+- **AI Music Generation Enhancements (January 10, 2025)**:
+  - Upgraded to MusicGen Melody model with optimized parameters for Suno-quality output
+  - Increased track duration from 12 to 30 seconds
+  - Added Simple/Custom mode toggle for different user experience levels
+  - Implemented style tags system for genre and mood selection
+  - Added advanced options with song title input
+  - Enhanced prompt processing with automatic quality improvements
+  - Added lyrics section (disabled - MusicGen only supports instrumental music)
+  - Extended generation timeout to accommodate higher quality processing
 
 ## Database Schema
 - **Tracks Table**: Stores music generation requests with fields for ID, prompt, audio URL, duration, and status
